@@ -1,0 +1,25 @@
+{
+  "deney": "Düzenlileştirme karşılaştırması",
+  "denenen_degerler": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "sabit_ayarlar": {
+    "dimension": 16,
+    "max_epochs": 50,
+    "check_every": 5,
+    "learning_rate": 0.01,
+    "seed": 42,
+    "selection": "recall"
+  },
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "secim_olcutu": "recall_10",
+  "esitlikte_secim": "dogrulama_mae",
+  "secilen_duzenlilestirme": 0.01,
+  "secilen_epoch": 15,
+  "secilen_model_klasoru": "models/runs/duzenlilestirme/20261030T194355_312929Z/reg_0_01",
+  "oneri_sayisi": 10,
+  "begeni_esigi": 4,
+  "bu_deneyde_test_olculdu": false
+}
