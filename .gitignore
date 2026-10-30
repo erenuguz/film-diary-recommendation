@@ -1,0 +1,21 @@
+# Python ortamı ve geçici dosyalar
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Yerel ayarlar
+.idea/
+.env
+.env.*
+
+# Notebook geçici kayıtları
+.ipynb_checkpoints/
+
+# Veri setleri ve eğitilmiş modeller
+/data/
+/models/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
