@@ -1,0 +1,14 @@
+{
+  "tur": "Önceki deney kayıtları; bu repo kurulurken yeniden üretilmiş sonuçlar değildir.",
+  "donem_1": "Genel_Rapor_1.pdf ve kullanıcının orijinal notebook çıktıları",
+  "donem_2": "Genel_Rapor_2.pdf ve kullanıcının paylaştığı ölçümler",
+  "donem_3": "Genel_Rapor_3.pdf ve orijinal notebook 4/8/16 boyut çıktıları",
+  "test": "30 Ekim 2026 tarihinde kullanıcının paylaştığı test çıktıları",
+  "hassasiyet": "Dönem 1 dört, boyut deneyleri ve test tabloları altı ondalıkla aktarılmıştır.",
+  "aday_havuzu": "Eğitimdeki filmler; kullanıcının eğitim geçmişi çıkarılır.",
+  "bilinmeyen_begeni_recall_paydasinda": true,
+  "test_siralama": {
+    "begenisiz_kullanici": 35,
+    "adaylarda_olmayan_begeni": 7
+  }
+}

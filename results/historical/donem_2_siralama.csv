@@ -1,0 +1,4 @@
+yontem,kullanici_sayisi,ortalama_bulunan_begeni,precision_10,recall_10,hit_rate_10
+Film ortalaması,5969,0.000168,1.7e-05,5.6e-05,0.00016753224995811694
+MF8 / dönem 48,5969,0.374602,0.03746,0.032543,0.27056458368235886
+Yumuşatılmış film ortalaması (m=20),5969,0.449489,0.044949,0.03709,0.31311777517172057

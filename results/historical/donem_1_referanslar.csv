@@ -1,0 +1,6 @@
+yontem,dogrulama_mae,dogrulama_rmse
+Genel ortalama,0.9365,1.12
+Kullanıcı ortalaması,0.8312,1.0378
+Film ortalaması,0.7842,0.9822
+Kullanıcı + film sapmaları,0.7206,0.9113
+MF8 / MAE seçimi / dönem 48,0.6768,0.8621
