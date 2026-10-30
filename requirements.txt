@@ -1,0 +1,4 @@
+# Önceki deneyde kullanıcının bildirdiği sayısal paket sürümleri.
+numpy==2.5.4
+pandas==3.1.0
+ipykernel>=6.30,<8

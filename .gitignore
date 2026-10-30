@@ -19,3 +19,10 @@ __pycache__/
 # İşletim sistemi dosyaları
 .DS_Store
 Thumbs.db
+
+# Python paketleme ve test çıktıları
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
