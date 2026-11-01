@@ -1,0 +1,42 @@
+{
+  "yontem": "MF + kullanıcı-tür artık hata düzeltmesi",
+  "seedler": [
+    42,
+    7,
+    123
+  ],
+  "mf_vektor_boyutu": 16,
+  "mf_epoch": 15,
+  "mf_duzenlilestirme": 0.01,
+  "duzeltme_agirligi": 0.5,
+  "tur_yumusatma_m": 10.0,
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "oneri_sayisi": 10,
+  "begeni_esigi": 4,
+  "kullanici_sayisi": 5969,
+  "agirlik_seed_42_dogrulamasinda_secildi": true,
+  "bu_deneyde_agirlik_yeniden_secilmedi": true,
+  "mf_modelleri_yeniden_egitildi": false,
+  "bu_deneyde_test_olculdu": false,
+  "kaynak_seed_deneyi": "results/runs/rastgele_baslangic/20261101T174950_669136Z/deney_bilgileri.json",
+  "modeller": {
+    "42": {
+      "duzeltme_model_dosyasi": "models/runs/tur_hata_duzeltme_seed/20261101T200051_482047Z/seed_42/tur_duzeltme_modeli.npz",
+      "duzeltme_model_sha256": "3a96276fbf9018cd9efe1bddb339d090f58c14ca05ee87e1237f78124ad39b99",
+      "mf_model_klasoru": "models/runs/duzenlilestirme/20261030T194355_312929Z/reg_0_01",
+      "mf_parametre_sha256": "d81beaced607b0be7fef35d25b075472b6bef34992be6c4d691aba62ce376b4e"
+    },
+    "7": {
+      "duzeltme_model_dosyasi": "models/runs/tur_hata_duzeltme_seed/20261101T200051_482047Z/seed_7/tur_duzeltme_modeli.npz",
+      "duzeltme_model_sha256": "cd1c3177dd72536fb897d5c448e5ab351b0ea5f01bbc91292da807ceb23d7bc9",
+      "mf_model_klasoru": "models/runs/rastgele_baslangic/20261101T173019_946289Z/seed_7",
+      "mf_parametre_sha256": "365efa25a61b003993fef04758803513b6cca66674c4243c14206898661a3b72"
+    },
+    "123": {
+      "duzeltme_model_dosyasi": "models/runs/tur_hata_duzeltme_seed/20261101T200051_482047Z/seed_123/tur_duzeltme_modeli.npz",
+      "duzeltme_model_sha256": "c8a36cbd9109037f394731568124ca08dac85ee3aee8b7d3aa3827f76ddc377e",
+      "mf_model_klasoru": "models/runs/rastgele_baslangic/20261101T173019_946289Z/seed_123",
+      "mf_parametre_sha256": "10de58f194311a361ed1640217e7e3a3e1cca65096e870a453fed472c1733499"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "yontem": "Kullanıcı bazında eşleştirilmiş percentile bootstrap",
+  "seedler": [
+    42,
+    7,
+    123
+  ],
+  "seedlerin_birlestirilmesi": "Önce her kullanıcının üç seed üzerindeki Recall farkı ortalandı; ardından kullanıcılar örneklendi.",
+  "tekrar": 5000,
+  "rastgelelik_seed": 2026,
+  "guven_duzeyi": 0.95,
+  "kullanici_sayisi": 5969,
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "agirlik_ayni_dogrulamada_secildi": true,
+  "bu_analizde_test_olculdu": false
+}
