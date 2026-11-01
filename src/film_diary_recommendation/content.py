@@ -103,3 +103,53 @@ def genre_scores_for_user(model, user_id, movie_genres):
     ) / genre_counts
 
     return user_mean + genre_contribution
+
+def fit_genre_residuals(train_errors, genre_matrix, smoothing=10.0):
+    if smoothing < 0:
+        raise ValueError("Yumuşatma negatif olamaz.")
+
+    if train_errors.empty or not train_errors.index.is_unique:
+        raise ValueError(
+            "Eğitim hataları boş olmamalı ve indeksler tekil olmalı."
+        )
+
+    residuals = train_errors["artik_hata"].to_numpy(
+        dtype="float64"
+    )
+
+    if not np.isfinite(residuals).all():
+        raise ValueError("Artık hatalarda geçersiz değer var.")
+
+    # Her eğitim kaydının tür özellikleri.
+    row_genres = genre_matrix.reindex(
+        train_errors["film_id"].to_numpy()
+    )
+
+    if row_genres.isna().any().any():
+        raise ValueError("Tür karşılığı bulunmayan eğitim filmi var.")
+
+    row_genres.index = train_errors.index
+
+    # Kullanıcı–tür başına gözlem sayısı.
+    counts = row_genres.groupby(
+        train_errors["kullanici_id"]
+    ).sum()
+
+    # Kullanıcı–tür başına artık hata toplamı.
+    residual_sums = (
+        row_genres
+        .mul(residuals, axis=0)
+        .groupby(train_errors["kullanici_id"])
+        .sum()
+    )
+
+    corrections = (
+        residual_sums
+        / (counts + smoothing).replace(0, np.nan)
+    ).fillna(0.0)
+
+    return {
+        "tur_duzeltmeleri": corrections,
+        "tur_sayilari": counts,
+        "yumusatma_m": float(smoothing),
+    }
