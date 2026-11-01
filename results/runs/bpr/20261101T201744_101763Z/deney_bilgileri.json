@@ -1,0 +1,31 @@
+{
+  "model_turu": "MF-BPR",
+  "ayarlar": {
+    "vektor_boyutu": 16,
+    "maksimum_epoch": 30,
+    "kontrol_araligi": 5,
+    "ogrenme_orani": 0.01,
+    "duzenlilestirme": 0.01,
+    "baslangic_std": 0.05,
+    "seed": 42
+  },
+  "secilen_epoch": 30,
+  "secim_olcutu": "recall_10",
+  "esitlikte_secim": "Daha erken dönem",
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "veri_ayrimi_kaynak_mf": "models/runs/duzenlilestirme/20261030T194355_312929Z/reg_0_01",
+  "model_dosyasi": "models/runs/bpr/20261101T201744_101003Z/epoch_30.npz",
+  "model_sha256": "40a0e28366ab718e9f06f14464ccda94965b681469c3b3f599160cfab8fd5ed6",
+  "pozitif_puan_esigi": 4,
+  "oneri_sayisi": 10,
+  "karsilastirma_orneklemesi": "Eğitimde puanlanmamış eğitim kataloğu filmlerinden eşit olasılıkla",
+  "donem_tanimi": "Her pozitif eğitim kaydı bir kez; her kayda bir puanlanmamış film",
+  "dogrulama_sonuclari": {
+    "kullanici_sayisi": 5969,
+    "ortalama_bulunan_begeni": 1.0980063662254984,
+    "precision_10": 0.10980063662254985,
+    "recall_10": 0.090979854427806,
+    "hit_rate_10": 0.5513486346121629
+  },
+  "bu_deneyde_test_olculdu": false
+}

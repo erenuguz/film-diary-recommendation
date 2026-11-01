@@ -261,3 +261,60 @@ def load_genre_residual_model(path):
         )
 
     return model, genre_matrix
+
+def save_bpr_model(path, model, mappings):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    for key, values in model.items():
+        if not np.isfinite(values).all():
+            raise ValueError(f"BPR parametrelerinde geçersiz değer: {key}")
+
+    with path.open("xb") as file:
+        np.savez_compressed(
+            file,
+            **model,
+            kullanici_idleri=mappings["kullanici_idleri"],
+            film_idleri=mappings["film_idleri"],
+        )
+
+    return path
+
+def load_bpr_model(path):
+    with np.load(path, allow_pickle=False) as archive:
+        model = {
+            key: archive[key].copy()
+            for key in [
+                "kullanici_vektorleri",
+                "film_vektorleri",
+                "film_sapmalari",
+            ]
+        }
+
+        mappings = {
+            key: archive[key].copy()
+            for key in [
+                "kullanici_idleri",
+                "film_idleri",
+            ]
+        }
+
+    users = model["kullanici_vektorleri"]
+    items = model["film_vektorleri"]
+    biases = model["film_sapmalari"]
+
+    if (
+        users.ndim != 2
+        or items.ndim != 2
+        or users.shape[0] != len(mappings["kullanici_idleri"])
+        or items.shape[0] != len(mappings["film_idleri"])
+        or users.shape[1] != items.shape[1]
+        or biases.shape != (len(mappings["film_idleri"]),)
+    ):
+        raise ValueError("BPR parametre boyutları uyuşmuyor.")
+
+    for values in model.values():
+        if not np.isfinite(values).all():
+            raise ValueError("BPR parametrelerinde geçersiz değer var.")
+
+    return model, mappings
