@@ -16,3 +16,56 @@ def encode_genres(movies):
         raise ValueError("Tür bilgisi bulunmayan film var.")
 
     return genre_matrix
+
+def fit_genre_profiles(train, genre_matrix, smoothing=10.0):
+    if smoothing < 0:
+        raise ValueError("Yumuşatma negatif olamaz.")
+
+    if train.empty or not train.index.is_unique:
+        raise ValueError(
+            "Eğitim verisi boş olmamalı ve satır indeksleri tekil olmalı."
+        )
+
+    # Her kullanıcının eğitim puanı ortalaması.
+    user_means = train.groupby("kullanici_id")["puan"].mean()
+
+    # Eğitim kayıtlarını aynı sıradaki tür özellikleriyle eşleştir.
+    row_genres = genre_matrix.reindex(
+        train["film_id"].to_numpy()
+    )
+
+    if row_genres.isna().any().any():
+        raise ValueError("Eğitimde tür karşılığı bulunmayan film var.")
+
+    row_genres.index = train.index
+
+    # Her puanın, ilgili kullanıcının ortalamasından farkı.
+    differences = (
+        train["puan"]
+        - train["kullanici_id"].map(user_means)
+    )
+
+    # Kullanıcı ve tür başına gözlem sayısı.
+    counts = row_genres.groupby(train["kullanici_id"]).sum()
+
+    # Kullanıcı ve tür başına puan farklarının toplamı.
+    sums = (
+        row_genres
+        .mul(differences, axis=0)
+        .groupby(train["kullanici_id"])
+        .sum()
+    )
+
+    # Toplam fark / (gözlem sayısı + yumuşatma).
+    profiles = (
+        sums
+        / (counts + smoothing).replace(0, float("nan"))
+    ).fillna(0.0)
+
+    return {
+        "genel_ortalama": float(train["puan"].mean()),
+        "kullanici_ortalamalari": user_means,
+        "tur_profilleri": profiles,
+        "tur_sayilari": counts,
+        "yumusatma_m": float(smoothing),
+    }
