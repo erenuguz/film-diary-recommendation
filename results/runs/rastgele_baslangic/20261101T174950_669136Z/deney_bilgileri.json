@@ -1,0 +1,36 @@
+{
+  "seed_adaylari": [
+    42,
+    7,
+    123
+  ],
+  "sabit_ayarlar": {
+    "dimension": 16,
+    "max_epochs": 15,
+    "check_every": 15,
+    "learning_rate": 0.01,
+    "regularization": 0.01,
+    "selection": "recall"
+  },
+  "mf_agirligi": 0.75,
+  "tur_yumusatma_m": 10.0,
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "mf_model_yollari": {
+    "42": "models/runs/duzenlilestirme/20261030T194355_312929Z/reg_0_01",
+    "7": "models/runs/rastgele_baslangic/20261101T173019_946289Z/seed_7",
+    "123": "models/runs/rastgele_baslangic/20261101T173019_946289Z/seed_123"
+  },
+  "tur_model_dosyasi": "models/runs/hibrit/20261101T171558_770733Z/tur_modeli.npz",
+  "kayittan_yuklenen_seedler": [
+    42
+  ],
+  "yeniden_egitilen_seedler": [
+    7,
+    123
+  ],
+  "seed_42_onceki_ayar_seciminde_kullanildi": true,
+  "kullanici_sayisi": 5969,
+  "oneri_sayisi": 10,
+  "begeni_esigi": 4,
+  "bu_deneyde_test_olculdu": false
+}
