@@ -1,0 +1,11 @@
+{
+  "model_dosyasi": "models/runs/bpr/20261101T201744_101003Z/epoch_30.npz",
+  "model_sha256": "40a0e28366ab718e9f06f14464ccda94965b681469c3b3f599160cfab8fd5ed6",
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "secilen_epoch": 30,
+  "secim_kumesi": "dogrulama",
+  "degerlendirme_kumesi": "test",
+  "oneri_sayisi": 10,
+  "begeni_esigi": 4,
+  "bu_olcumde_ayar_secimi_yapildi": false
+}
