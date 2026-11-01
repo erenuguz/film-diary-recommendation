@@ -189,3 +189,75 @@ def load_genre_model(path):
         )
 
     return model, genre_matrix
+
+def save_genre_residual_model(path, model, genre_matrix):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    corrections = model["tur_duzeltmeleri"]
+
+    counts = model["tur_sayilari"].reindex(
+        index=corrections.index,
+        columns=corrections.columns,
+    )
+
+    features = genre_matrix.reindex(
+        columns=corrections.columns
+    )
+
+    # Var olan dosyanın üzerine yazmaz.
+    with path.open("xb") as file:
+        np.savez_compressed(
+            file,
+            kullanici_idleri=corrections.index.to_numpy(
+                dtype="int64"
+            ),
+            tur_adlari=np.asarray(
+                corrections.columns,
+                dtype=str,
+            ),
+            tur_duzeltmeleri=corrections.to_numpy(
+                dtype="float64"
+            ),
+            tur_sayilari=counts.to_numpy(dtype="float64"),
+            yumusatma_m=np.float64(model["yumusatma_m"]),
+            film_idleri=features.index.to_numpy(dtype="int64"),
+            film_turleri=features.to_numpy(dtype="float64"),
+        )
+
+    return path
+
+
+def load_genre_residual_model(path):
+    with np.load(path, allow_pickle=False) as archive:
+        user_index = pd.Index(
+            archive["kullanici_idleri"],
+            name="kullanici_id",
+        )
+
+        genre_names = archive["tur_adlari"].tolist()
+
+        model = {
+            "tur_duzeltmeleri": pd.DataFrame(
+                archive["tur_duzeltmeleri"],
+                index=user_index,
+                columns=genre_names,
+            ),
+            "tur_sayilari": pd.DataFrame(
+                archive["tur_sayilari"],
+                index=user_index,
+                columns=genre_names,
+            ),
+            "yumusatma_m": float(archive["yumusatma_m"].item()),
+        }
+
+        genre_matrix = pd.DataFrame(
+            archive["film_turleri"],
+            index=pd.Index(
+                archive["film_idleri"],
+                name="film_id",
+            ),
+            columns=genre_names,
+        )
+
+    return model, genre_matrix

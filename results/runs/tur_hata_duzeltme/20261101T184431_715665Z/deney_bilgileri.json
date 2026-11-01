@@ -1,0 +1,23 @@
+{
+  "yontem": "MF + kullanıcı-tür artık hata düzeltmesi",
+  "secim_olcutu": "recall_10",
+  "secilen_duzeltme_agirligi": 0.5,
+  "denenen_agirliklar": [
+    0.0,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "tur_yumusatma_m": 10.0,
+  "mf_model_klasoru": "models/runs/duzenlilestirme/20261030T194355_312929Z/reg_0_01",
+  "mf_parametre_sha256": "d81beaced607b0be7fef35d25b075472b6bef34992be6c4d691aba62ce376b4e",
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "seed": 42,
+  "vektor_boyutu": 16,
+  "mf_epoch": 15,
+  "duzeltmenin_ogrenildigi_kume": "egitim",
+  "agirligin_secildigi_kume": "dogrulama",
+  "oneri_sayisi": 10,
+  "begeni_esigi": 4,
+  "bu_deneyde_test_olculdu": false
+}

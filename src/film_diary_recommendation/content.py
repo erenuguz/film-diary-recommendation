@@ -153,3 +153,27 @@ def fit_genre_residuals(train_errors, genre_matrix, smoothing=10.0):
         "tur_sayilari": counts,
         "yumusatma_m": float(smoothing),
     }
+
+def genre_residual_scores_for_user(model, user_id, movie_genres):
+    corrections = model["tur_duzeltmeleri"]
+
+    features = movie_genres.reindex(
+        columns=corrections.columns
+    ).to_numpy(dtype="float64")
+
+    if not np.isfinite(features).all():
+        raise ValueError("Film türlerinde geçersiz değer var.")
+
+    genre_counts = features.sum(axis=1)
+
+    if (genre_counts <= 0).any():
+        raise ValueError("Tür bilgisi bulunmayan film var.")
+
+    if user_id not in corrections.index:
+        return np.zeros(len(features), dtype="float64")
+
+    user_corrections = corrections.loc[user_id].to_numpy(
+        dtype="float64"
+    )
+
+    return (features @ user_corrections) / genre_counts
