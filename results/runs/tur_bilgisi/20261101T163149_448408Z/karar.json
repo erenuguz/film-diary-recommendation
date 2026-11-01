@@ -1,0 +1,20 @@
+{
+  "secim_olcutu": "recall_10",
+  "mf_agirligi": 0.75,
+  "tur_agirligi": 0.25,
+  "denenen_mf_agirliklari": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "tur_yumusatma_m": 10.0,
+  "mf_model_klasoru": "models/runs/duzenlilestirme/20261030T194355_312929Z/reg_0_01",
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "oneri_sayisi": 10,
+  "begeni_esigi": 4,
+  "az_gecmis_grubunda_recall_artti": false,
+  "bu_deneyde_test_olculdu": false
+}

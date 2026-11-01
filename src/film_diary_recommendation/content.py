@@ -1,5 +1,5 @@
 """Film türlerinden içerik özellikleri oluşturma."""
-
+import numpy as np
 
 def encode_genres(movies):
     if movies["film_id"].duplicated().any():
@@ -69,3 +69,37 @@ def fit_genre_profiles(train, genre_matrix, smoothing=10.0):
         "tur_sayilari": counts,
         "yumusatma_m": float(smoothing),
     }
+
+def genre_scores_for_user(model, user_id, movie_genres):
+    profiles = model["tur_profilleri"]
+
+    # Tür sütunlarını profille aynı sıraya getir.
+    features = movie_genres.reindex(
+        columns=profiles.columns
+    ).to_numpy(dtype="float64")
+
+    if not np.isfinite(features).all():
+        raise ValueError("Film tür özelliklerinde eksik veya geçersiz değer var.")
+
+    genre_counts = features.sum(axis=1)
+
+    if (genre_counts <= 0).any():
+        raise ValueError("Türü bulunmayan film var.")
+
+    user_mean = float(
+        model["kullanici_ortalamalari"].get(
+            user_id,
+            model["genel_ortalama"],
+        )
+    )
+
+    if user_id not in profiles.index:
+        return np.full(len(features), user_mean)
+
+    user_profile = profiles.loc[user_id].to_numpy()
+
+    genre_contribution = (
+        features @ user_profile
+    ) / genre_counts
+
+    return user_mean + genre_contribution

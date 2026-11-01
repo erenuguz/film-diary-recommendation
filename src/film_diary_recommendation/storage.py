@@ -103,3 +103,89 @@ def write_json(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def save_genre_model(path, model, genre_matrix):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    profiles = model["tur_profilleri"]
+
+    features = genre_matrix.reindex(
+        columns=profiles.columns
+    )
+
+    if features.isna().any().any():
+        raise ValueError("Tür özelliklerinde eksik değer var.")
+
+    # Var olan dosyanın üzerine yazmaz.
+    with path.open("xb") as file:
+        np.savez_compressed(
+            file,
+            genel_ortalama=model["genel_ortalama"],
+            yumusatma_m=model["yumusatma_m"],
+
+            kullanici_idleri=profiles.index.to_numpy(
+                dtype="int64"
+            ),
+            tur_adlari=np.asarray(
+                profiles.columns, dtype=str
+            ),
+            kullanici_ortalamalari=(
+                model["kullanici_ortalamalari"]
+                .reindex(profiles.index)
+                .to_numpy(dtype="float64")
+            ),
+            tur_profilleri=profiles.to_numpy(
+                dtype="float64"
+            ),
+            tur_sayilari=(
+                model["tur_sayilari"]
+                .reindex(
+                    index=profiles.index,
+                    columns=profiles.columns,
+                )
+                .to_numpy(dtype="float64")
+            ),
+            film_idleri=features.index.to_numpy(
+                dtype="int64"
+            ),
+            film_turleri=features.to_numpy(
+                dtype="float64"
+            ),
+        )
+
+def load_genre_model(path):
+    with np.load(path, allow_pickle=False) as archive:
+        user_index = pd.Index(
+            archive["kullanici_idleri"].copy(),
+            name="kullanici_id",
+        )
+        genres = archive["tur_adlari"].astype(str)
+
+        model = {
+            "genel_ortalama": float(archive["genel_ortalama"]),
+            "yumusatma_m": float(archive["yumusatma_m"]),
+            "kullanici_ortalamalari": pd.Series(
+                archive["kullanici_ortalamalari"].copy(),
+                index=user_index,
+                name="puan",
+            ),
+        }
+
+        for key in ["tur_profilleri", "tur_sayilari"]:
+            model[key] = pd.DataFrame(
+                archive[key].copy(),
+                index=user_index,
+                columns=genres,
+            )
+
+        genre_matrix = pd.DataFrame(
+            archive["film_turleri"].copy(),
+            index=pd.Index(
+                archive["film_idleri"].copy(),
+                name="film_id",
+            ),
+            columns=genres,
+        )
+
+    return model, genre_matrix
