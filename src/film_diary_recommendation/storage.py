@@ -318,3 +318,37 @@ def load_bpr_model(path):
             raise ValueError("BPR parametrelerinde geçersiz değer var.")
 
     return model, mappings
+
+def load_genre_bpr_model(path):
+    # Standart BPR parametrelerini ve ID sıralarını yükle.
+    model, mappings = load_bpr_model(path)
+
+    # Tür katkısını oluşturan ek parametreleri de yükle.
+    with np.load(path, allow_pickle=False) as archive:
+        for key in [
+            "kullanici_tur_agirliklari",
+            "film_tur_ozellikleri",
+        ]:
+            model[key] = archive[key].copy()
+
+    weights = model["kullanici_tur_agirliklari"]
+    features = model["film_tur_ozellikleri"]
+
+    if (
+        weights.ndim != 2
+        or features.ndim != 2
+        or weights.shape[0] != len(mappings["kullanici_idleri"])
+        or features.shape[0] != len(mappings["film_idleri"])
+        or weights.shape[1] != features.shape[1]
+    ):
+        raise ValueError("Tür parametrelerinin boyutları uyuşmuyor.")
+
+    if (
+        not np.isfinite(weights).all()
+        or not np.isfinite(features).all()
+        or (features < 0).any()
+        or not np.allclose(features.sum(axis=1), 1.0)
+    ):
+        raise ValueError("Tür parametreleri veya özellikleri geçersiz.")
+
+    return model, mappings
