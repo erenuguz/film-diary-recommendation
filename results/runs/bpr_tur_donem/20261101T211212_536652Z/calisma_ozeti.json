@@ -1,0 +1,8 @@
+{
+  "son_epoch": 60,
+  "secilen_epoch": 60,
+  "erken_durdu": false,
+  "maksimum_epoch": 60,
+  "sabir": 3,
+  "30_epoch_eslesmesi": true
+}
