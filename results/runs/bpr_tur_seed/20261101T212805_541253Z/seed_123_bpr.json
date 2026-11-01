@@ -1,0 +1,12 @@
+{
+  "model_dosyasi": "models/runs/bpr_tur_seed/20261101T212805_540077Z/seed_123/bpr/epoch_60.npz",
+  "model_sha256": "a1ab48d8a9ab3db5c920bbe18c65449e48cec8fbf2e6fcbe39c9a823039f6917",
+  "kayittan_yuklendi": false,
+  "dogrulama_sonuclari": {
+    "kullanici_sayisi": 5969,
+    "ortalama_bulunan_begeni": 1.4044228513988943,
+    "precision_10": 0.14044228513988943,
+    "recall_10": 0.11972350797288472,
+    "hit_rate_10": 0.6451666945887083
+  }
+}

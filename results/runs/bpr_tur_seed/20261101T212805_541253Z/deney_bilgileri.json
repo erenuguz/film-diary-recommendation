@@ -1,0 +1,126 @@
+{
+  "seedler": [
+    42,
+    7,
+    123
+  ],
+  "sabit_donem": 60,
+  "ayarlar": {
+    "vektor_boyutu": 16,
+    "maksimum_epoch": 60,
+    "kontrol_araligi": 60,
+    "ogrenme_orani": 0.01,
+    "duzenlilestirme": 0.01,
+    "baslangic_std": 0.05,
+    "seed": 42
+  },
+  "tur_duzenlilestirme": 0.01,
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "tur_adlari": [
+    "Action",
+    "Adventure",
+    "Animation",
+    "Children's",
+    "Comedy",
+    "Crime",
+    "Documentary",
+    "Drama",
+    "Fantasy",
+    "Film-Noir",
+    "Horror",
+    "Musical",
+    "Mystery",
+    "Romance",
+    "Sci-Fi",
+    "Thriller",
+    "War",
+    "Western"
+  ],
+  "begeni_esigi": 4,
+  "oneri_sayisi": 10,
+  "kaynak_secim": "results/runs/bpr_tur_donem/20261101T211212_536652Z/secim.json",
+  "kullanici_sayisi": 5969,
+  "seed_42_ayar_seciminde_kullanildi": true,
+  "bu_deneyde_ayar_secimi_yapildi": false,
+  "bu_deneyde_test_olculdu": false,
+  "modeller": {
+    "42": {
+      "bpr": {
+        "model_dosyasi": "models/runs/bpr_tur_seed/20261101T212805_540077Z/seed_42/bpr/epoch_60.npz",
+        "model_sha256": "dcf2fea322c24ec4f0ead45c04fde7bb6938289207bf436546fa81056a4ca8d5",
+        "kayittan_yuklendi": false,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.4030825933992292,
+          "precision_10": 0.14030825933992294,
+          "recall_10": 0.12158988597564928,
+          "hit_rate_10": 0.6460043558384989
+        }
+      },
+      "tur_bpr": {
+        "model_dosyasi": "models/runs/bpr_tur_donem/20261101T211212_536102Z/epoch_60.npz",
+        "model_sha256": "cce968d66a2a209000ef3c9911fc81d509faa566d3d193954e8ea27deaf49b0d",
+        "kayittan_yuklendi": true,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.4918746858770313,
+          "precision_10": 0.14918746858770313,
+          "recall_10": 0.13086584376008562,
+          "hit_rate_10": 0.6702965320824259
+        }
+      }
+    },
+    "7": {
+      "bpr": {
+        "model_dosyasi": "models/runs/bpr_tur_seed/20261101T212805_540077Z/seed_7/bpr/epoch_60.npz",
+        "model_sha256": "34a057e2a92ef08e5afc698e29cf6340e2ddac53dee730a1ad21dfe50d32290e",
+        "kayittan_yuklendi": false,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.4116267381470933,
+          "precision_10": 0.14116267381470934,
+          "recall_10": 0.1224006468424128,
+          "hit_rate_10": 0.6465069525883732
+        }
+      },
+      "tur_bpr": {
+        "model_dosyasi": "models/runs/bpr_tur_seed/20261101T212805_540077Z/seed_7/tur_bpr/epoch_60.npz",
+        "model_sha256": "8f7abd42f817cbdeb645b506309fc65b49d8d473dfd33ebe7144a988a1fd8e69",
+        "kayittan_yuklendi": false,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.4912045568771988,
+          "precision_10": 0.1491204556877199,
+          "recall_10": 0.12923810478007394,
+          "hit_rate_10": 0.6681186128329704
+        }
+      }
+    },
+    "123": {
+      "bpr": {
+        "model_dosyasi": "models/runs/bpr_tur_seed/20261101T212805_540077Z/seed_123/bpr/epoch_60.npz",
+        "model_sha256": "a1ab48d8a9ab3db5c920bbe18c65449e48cec8fbf2e6fcbe39c9a823039f6917",
+        "kayittan_yuklendi": false,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.4044228513988943,
+          "precision_10": 0.14044228513988943,
+          "recall_10": 0.11972350797288472,
+          "hit_rate_10": 0.6451666945887083
+        }
+      },
+      "tur_bpr": {
+        "model_dosyasi": "models/runs/bpr_tur_seed/20261101T212805_540077Z/seed_123/tur_bpr/epoch_60.npz",
+        "model_sha256": "b562cdb02b403aa7fd1bd7f12511abaddb1c7e3f93c7057a6839d70e885ced89",
+        "kayittan_yuklendi": false,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.4895292343776176,
+          "precision_10": 0.14895292343776179,
+          "recall_10": 0.12857443257778486,
+          "hit_rate_10": 0.6681186128329704
+        }
+      }
+    }
+  }
+}
