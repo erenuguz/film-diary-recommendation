@@ -1,0 +1,21 @@
+{
+  "kaynak_deney": "results/runs/bpr_tur_boyut_seed/20261103T202352_923029Z/deney_bilgileri.json",
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "seedler": [
+    42,
+    7,
+    123
+  ],
+  "kontrol_boyutu": 16,
+  "aday_boyutu": 32,
+  "degerlendirme_kumesi": "dogrulama",
+  "kullanici_basina_seed_ortalamasi_alindi": true,
+  "gecmis_olcutu": "Eğitimdeki puanlama sayısı",
+  "gruplar": [
+    "1–29",
+    "30–99",
+    "100+"
+  ],
+  "yeni_egitim_yapildi": false,
+  "test_olculdu": false
+}
