@@ -1,0 +1,243 @@
+{
+  "model_turu": "Tür katkılı BPR",
+  "bpr_reg_adaylari": [
+    0.005,
+    0.01,
+    0.05
+  ],
+  "vektor_boyutu": 32,
+  "sabit_donem": 60,
+  "ogrenme_orani": 0.01,
+  "baslangic_std": 0.05,
+  "tur_duzenlilestirme": 0.01,
+  "seed": 42,
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "tur_adlari": [
+    "Action",
+    "Adventure",
+    "Animation",
+    "Children's",
+    "Comedy",
+    "Crime",
+    "Documentary",
+    "Drama",
+    "Fantasy",
+    "Film-Noir",
+    "Horror",
+    "Musical",
+    "Mystery",
+    "Romance",
+    "Sci-Fi",
+    "Thriller",
+    "War",
+    "Western"
+  ],
+  "begeni_esigi": 4,
+  "oneri_sayisi": 10,
+  "kaynak_deney": "results/runs/bpr_tur_boyut_seed/20261103T202352_923029Z/deney_bilgileri.json",
+  "ornekleme_baslangic_rng_durumu": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": 195579427976123352221985358980296093448,
+      "inc": 332724090758049132448979897138935081983
+    },
+    "has_uint32": 0,
+    "uinteger": 0
+  },
+  "secim_olcutu": "recall_10",
+  "esitlikte_secim": "Önce mevcut 0.01 kontrolü, sonra deneme sırası",
+  "bu_deneyde_epoch_secildi": false,
+  "bu_deneyde_test_olculdu": false,
+  "tamamlandi": true,
+  "secilen_bpr_reg": 0.01,
+  "modeller": {
+    "0.01": {
+      "model_turu": "Tür katkılı BPR",
+      "bpr_reg_adaylari": [
+        0.005,
+        0.01,
+        0.05
+      ],
+      "vektor_boyutu": 32,
+      "sabit_donem": 60,
+      "ogrenme_orani": 0.01,
+      "baslangic_std": 0.05,
+      "tur_duzenlilestirme": 0.01,
+      "seed": 42,
+      "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "tur_adlari": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Children's",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Fantasy",
+        "Film-Noir",
+        "Horror",
+        "Musical",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Thriller",
+        "War",
+        "Western"
+      ],
+      "begeni_esigi": 4,
+      "oneri_sayisi": 10,
+      "kaynak_deney": "results/runs/bpr_tur_boyut_seed/20261103T202352_923029Z/deney_bilgileri.json",
+      "ornekleme_baslangic_rng_durumu": {
+        "bit_generator": "PCG64",
+        "state": {
+          "state": 195579427976123352221985358980296093448,
+          "inc": 332724090758049132448979897138935081983
+        },
+        "has_uint32": 0,
+        "uinteger": 0
+      },
+      "secim_olcutu": "recall_10",
+      "esitlikte_secim": "Önce mevcut 0.01 kontrolü, sonra deneme sırası",
+      "bu_deneyde_epoch_secildi": false,
+      "bu_deneyde_test_olculdu": false,
+      "bpr_reg": 0.01,
+      "model_dosyasi": "models/runs/bpr_tur_boyut/20261103T194746_642873Z/boyut_32/epoch_60.npz",
+      "model_sha256": "e432aa900038ae37948d77bdfb00e183a5d752ab4bf76fdb55cd5cc0b7916aec",
+      "kayittan_yuklendi": true,
+      "dogrulama_sonuclari": {
+        "kullanici_sayisi": 5969,
+        "ortalama_bulunan_begeni": 1.5282291841179427,
+        "precision_10": 0.15282291841179427,
+        "recall_10": 0.13497965311975987,
+        "hit_rate_10": 0.6795108058301222
+      }
+    },
+    "0.005": {
+      "model_turu": "Tür katkılı BPR",
+      "bpr_reg_adaylari": [
+        0.005,
+        0.01,
+        0.05
+      ],
+      "vektor_boyutu": 32,
+      "sabit_donem": 60,
+      "ogrenme_orani": 0.01,
+      "baslangic_std": 0.05,
+      "tur_duzenlilestirme": 0.01,
+      "seed": 42,
+      "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "tur_adlari": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Children's",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Fantasy",
+        "Film-Noir",
+        "Horror",
+        "Musical",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Thriller",
+        "War",
+        "Western"
+      ],
+      "begeni_esigi": 4,
+      "oneri_sayisi": 10,
+      "kaynak_deney": "results/runs/bpr_tur_boyut_seed/20261103T202352_923029Z/deney_bilgileri.json",
+      "ornekleme_baslangic_rng_durumu": {
+        "bit_generator": "PCG64",
+        "state": {
+          "state": 195579427976123352221985358980296093448,
+          "inc": 332724090758049132448979897138935081983
+        },
+        "has_uint32": 0,
+        "uinteger": 0
+      },
+      "secim_olcutu": "recall_10",
+      "esitlikte_secim": "Önce mevcut 0.01 kontrolü, sonra deneme sırası",
+      "bu_deneyde_epoch_secildi": false,
+      "bu_deneyde_test_olculdu": false,
+      "bpr_reg": 0.005,
+      "model_dosyasi": "models/runs/bpr_duzenlilestirme/20261103T211012_097624Z/reg_0_005/epoch_60.npz",
+      "model_sha256": "43db6a7b6efa7ef83232c2449c8f18864f2a1cbae47bf70b7d626410dbc7e321",
+      "kayittan_yuklendi": false,
+      "dogrulama_sonuclari": {
+        "kullanici_sayisi": 5969,
+        "ortalama_bulunan_begeni": 1.5314122968671469,
+        "precision_10": 0.1531412296867147,
+        "recall_10": 0.13431163845682978,
+        "hit_rate_10": 0.677667951080583
+      },
+      "geri_yukleme_kontrolu": true
+    },
+    "0.05": {
+      "model_turu": "Tür katkılı BPR",
+      "bpr_reg_adaylari": [
+        0.005,
+        0.01,
+        0.05
+      ],
+      "vektor_boyutu": 32,
+      "sabit_donem": 60,
+      "ogrenme_orani": 0.01,
+      "baslangic_std": 0.05,
+      "tur_duzenlilestirme": 0.01,
+      "seed": 42,
+      "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "tur_adlari": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Children's",
+        "Comedy",
+        "Crime",
+        "Documentary",
+        "Drama",
+        "Fantasy",
+        "Film-Noir",
+        "Horror",
+        "Musical",
+        "Mystery",
+        "Romance",
+        "Sci-Fi",
+        "Thriller",
+        "War",
+        "Western"
+      ],
+      "begeni_esigi": 4,
+      "oneri_sayisi": 10,
+      "kaynak_deney": "results/runs/bpr_tur_boyut_seed/20261103T202352_923029Z/deney_bilgileri.json",
+      "ornekleme_baslangic_rng_durumu": {
+        "bit_generator": "PCG64",
+        "state": {
+          "state": 195579427976123352221985358980296093448,
+          "inc": 332724090758049132448979897138935081983
+        },
+        "has_uint32": 0,
+        "uinteger": 0
+      },
+      "secim_olcutu": "recall_10",
+      "esitlikte_secim": "Önce mevcut 0.01 kontrolü, sonra deneme sırası",
+      "bu_deneyde_epoch_secildi": false,
+      "bu_deneyde_test_olculdu": false,
+      "bpr_reg": 0.05,
+      "model_dosyasi": "models/runs/bpr_duzenlilestirme/20261103T211012_097624Z/reg_0_050/epoch_60.npz",
+      "model_sha256": "13a7d1596baa15d93187058ec389e580296ae4776fb2ce04d0b7540eb8c3621f",
+      "kayittan_yuklendi": false,
+      "dogrulama_sonuclari": {
+        "kullanici_sayisi": 5969,
+        "ortalama_bulunan_begeni": 1.341095660914726,
+        "precision_10": 0.13410956609147262,
+        "recall_10": 0.12055415566507621,
+        "hit_rate_10": 0.6351147595912213
+      },
+      "geri_yukleme_kontrolu": true
+    }
+  }
+}
