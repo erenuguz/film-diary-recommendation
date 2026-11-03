@@ -1,0 +1,159 @@
+{
+  "seedler": [
+    42,
+    7,
+    123
+  ],
+  "kontrol_boyutu": 16,
+  "aday_boyutu": 32,
+  "sabit_donem": 60,
+  "ayarlar": {
+    "vektor_boyutu": 32,
+    "maksimum_epoch": 60,
+    "kontrol_araligi": 60,
+    "ogrenme_orani": 0.01,
+    "duzenlilestirme": 0.01,
+    "baslangic_std": 0.05,
+    "seed": 42
+  },
+  "tur_duzenlilestirme": 0.01,
+  "tur_adlari": [
+    "Action",
+    "Adventure",
+    "Animation",
+    "Children's",
+    "Comedy",
+    "Crime",
+    "Documentary",
+    "Drama",
+    "Fantasy",
+    "Film-Noir",
+    "Horror",
+    "Musical",
+    "Mystery",
+    "Romance",
+    "Sci-Fi",
+    "Thriller",
+    "War",
+    "Western"
+  ],
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "begeni_esigi": 4,
+  "oneri_sayisi": 10,
+  "kaynak_boyut_secimi": "results/runs/bpr_tur_boyut/20261103T194746_643543Z/secim.json",
+  "kaynak_seed_deneyi": "results/runs/bpr_tur_seed/20261101T212805_541253Z/deney_bilgileri.json",
+  "ornekleme_yontemi": "Her seed için 16 boyutlu modelin eğitim başlangıcıyla aynı RNG durumu",
+  "seed_42_boyut_seciminde_kullanildi": true,
+  "bu_deneyde_ayar_secimi_yapildi": false,
+  "bu_deneyde_test_olculdu": false,
+  "tamamlandi": true,
+  "ornekleme_baslangic_rng_durumlari": {
+    "42": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 195579427976123352221985358980296093448,
+        "inc": 332724090758049132448979897138935081983
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    },
+    "7": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 28974595856249595473064211536129521597,
+        "inc": 261136684632268670825940853076396136793
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    },
+    "123": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 289088019251651400366853628322993682577,
+        "inc": 17686443629577124697969402389330893883
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    }
+  },
+  "modeller": {
+    "42": {
+      "16": {
+        "model_dosyasi": "models/runs/bpr_tur_donem/20261101T211212_536102Z/epoch_60.npz",
+        "model_sha256": "cce968d66a2a209000ef3c9911fc81d509faa566d3d193954e8ea27deaf49b0d",
+        "kayittan_yuklendi": true,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.4918746858770313,
+          "precision_10": 0.14918746858770313,
+          "recall_10": 0.13086584376008562,
+          "hit_rate_10": 0.6702965320824259
+        }
+      },
+      "32": {
+        "model_dosyasi": "models/runs/bpr_tur_boyut/20261103T194746_642873Z/boyut_32/epoch_60.npz",
+        "model_sha256": "e432aa900038ae37948d77bdfb00e183a5d752ab4bf76fdb55cd5cc0b7916aec",
+        "kayittan_yuklendi": true,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.5282291841179427,
+          "precision_10": 0.15282291841179427,
+          "recall_10": 0.13497965311975987,
+          "hit_rate_10": 0.6795108058301222
+        }
+      }
+    },
+    "7": {
+      "16": {
+        "model_dosyasi": "models/runs/bpr_tur_seed/20261101T212805_540077Z/seed_7/tur_bpr/epoch_60.npz",
+        "model_sha256": "8f7abd42f817cbdeb645b506309fc65b49d8d473dfd33ebe7144a988a1fd8e69",
+        "kayittan_yuklendi": true,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.4912045568771988,
+          "precision_10": 0.1491204556877199,
+          "recall_10": 0.12923810478007394,
+          "hit_rate_10": 0.6681186128329704
+        }
+      },
+      "32": {
+        "model_dosyasi": "models/runs/bpr_tur_boyut_seed/20261103T202352_922493Z/seed_7/epoch_60.npz",
+        "model_sha256": "b00ab9d137abc4c6f1786dee374cb2b16bdd53965a3c767d8514584968a0226c",
+        "kayittan_yuklendi": false,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.515664265371084,
+          "precision_10": 0.1515664265371084,
+          "recall_10": 0.13252108451983569,
+          "hit_rate_10": 0.6751549673312113
+        }
+      }
+    },
+    "123": {
+      "16": {
+        "model_dosyasi": "models/runs/bpr_tur_seed/20261101T212805_540077Z/seed_123/tur_bpr/epoch_60.npz",
+        "model_sha256": "b562cdb02b403aa7fd1bd7f12511abaddb1c7e3f93c7057a6839d70e885ced89",
+        "kayittan_yuklendi": true,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.4895292343776176,
+          "precision_10": 0.14895292343776179,
+          "recall_10": 0.12857443257778486,
+          "hit_rate_10": 0.6681186128329704
+        }
+      },
+      "32": {
+        "model_dosyasi": "models/runs/bpr_tur_boyut_seed/20261103T202352_922493Z/seed_123/epoch_60.npz",
+        "model_sha256": "c7d70cdf2a7da3a9b6e30de126081cf77ca028933e38b35c4ba7a1aa52a45b51",
+        "kayittan_yuklendi": false,
+        "dogrulama_sonuclari": {
+          "kullanici_sayisi": 5969,
+          "ortalama_bulunan_begeni": 1.5166694588708327,
+          "precision_10": 0.15166694588708327,
+          "recall_10": 0.13232649692395035,
+          "hit_rate_10": 0.6768302898307924
+        }
+      }
+    }
+  }
+}
