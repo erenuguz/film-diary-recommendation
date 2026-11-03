@@ -1,0 +1,200 @@
+{
+  "16": {
+    "model_turu": "Tür katkılı BPR",
+    "boyut_adaylari": [
+      8,
+      16,
+      32
+    ],
+    "sabit_donem": 60,
+    "seed": 42,
+    "tur_duzenlilestirme": 0.01,
+    "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "tur_adlari": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Children's",
+      "Comedy",
+      "Crime",
+      "Documentary",
+      "Drama",
+      "Fantasy",
+      "Film-Noir",
+      "Horror",
+      "Musical",
+      "Mystery",
+      "Romance",
+      "Sci-Fi",
+      "Thriller",
+      "War",
+      "Western"
+    ],
+    "begeni_esigi": 4,
+    "oneri_sayisi": 10,
+    "secim_olcutu": "recall_10",
+    "esitlikte_secim": "Daha küçük vektör boyutu",
+    "kaynak_seed_deneyi": "results/runs/bpr_tur_seed/20261101T212805_541253Z/deney_bilgileri.json",
+    "ornekleme_baslangic_rng_durumu": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 195579427976123352221985358980296093448,
+        "inc": 332724090758049132448979897138935081983
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    },
+    "bu_deneyde_epoch_secildi": false,
+    "bu_deneyde_test_olculdu": false,
+    "vektor_boyutu": 16,
+    "model_dosyasi": "models/runs/bpr_tur_donem/20261101T211212_536102Z/epoch_60.npz",
+    "model_sha256": "cce968d66a2a209000ef3c9911fc81d509faa566d3d193954e8ea27deaf49b0d",
+    "kayittan_yuklendi": true,
+    "dogrulama_sonuclari": {
+      "kullanici_sayisi": 5969,
+      "ortalama_bulunan_begeni": 1.4918746858770313,
+      "precision_10": 0.14918746858770313,
+      "recall_10": 0.13086584376008562,
+      "hit_rate_10": 0.6702965320824259
+    },
+    "geri_yukleme_kontrolu": true
+  },
+  "8": {
+    "model_turu": "Tür katkılı BPR",
+    "boyut_adaylari": [
+      8,
+      16,
+      32
+    ],
+    "sabit_donem": 60,
+    "seed": 42,
+    "tur_duzenlilestirme": 0.01,
+    "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "tur_adlari": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Children's",
+      "Comedy",
+      "Crime",
+      "Documentary",
+      "Drama",
+      "Fantasy",
+      "Film-Noir",
+      "Horror",
+      "Musical",
+      "Mystery",
+      "Romance",
+      "Sci-Fi",
+      "Thriller",
+      "War",
+      "Western"
+    ],
+    "begeni_esigi": 4,
+    "oneri_sayisi": 10,
+    "secim_olcutu": "recall_10",
+    "esitlikte_secim": "Daha küçük vektör boyutu",
+    "kaynak_seed_deneyi": "results/runs/bpr_tur_seed/20261101T212805_541253Z/deney_bilgileri.json",
+    "ornekleme_baslangic_rng_durumu": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 195579427976123352221985358980296093448,
+        "inc": 332724090758049132448979897138935081983
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    },
+    "bu_deneyde_epoch_secildi": false,
+    "bu_deneyde_test_olculdu": false,
+    "ayarlar": {
+      "vektor_boyutu": 8,
+      "maksimum_epoch": 60,
+      "kontrol_araligi": 60,
+      "ogrenme_orani": 0.01,
+      "duzenlilestirme": 0.01,
+      "baslangic_std": 0.05,
+      "seed": 42
+    },
+    "vektor_boyutu": 8,
+    "model_dosyasi": "models/runs/bpr_tur_boyut/20261103T194746_642873Z/boyut_8/epoch_60.npz",
+    "model_sha256": "c9ed56c0f893bac8f5cc7f09f05af8955cb7153e810d58d743de772b71c6e867",
+    "kayittan_yuklendi": false,
+    "dogrulama_sonuclari": {
+      "kullanici_sayisi": 5969,
+      "ortalama_bulunan_begeni": 1.4652370581336907,
+      "precision_10": 0.14652370581336907,
+      "recall_10": 0.12746903017826214,
+      "hit_rate_10": 0.6617523873345619
+    },
+    "geri_yukleme_kontrolu": true
+  },
+  "32": {
+    "model_turu": "Tür katkılı BPR",
+    "boyut_adaylari": [
+      8,
+      16,
+      32
+    ],
+    "sabit_donem": 60,
+    "seed": 42,
+    "tur_duzenlilestirme": 0.01,
+    "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "tur_adlari": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Children's",
+      "Comedy",
+      "Crime",
+      "Documentary",
+      "Drama",
+      "Fantasy",
+      "Film-Noir",
+      "Horror",
+      "Musical",
+      "Mystery",
+      "Romance",
+      "Sci-Fi",
+      "Thriller",
+      "War",
+      "Western"
+    ],
+    "begeni_esigi": 4,
+    "oneri_sayisi": 10,
+    "secim_olcutu": "recall_10",
+    "esitlikte_secim": "Daha küçük vektör boyutu",
+    "kaynak_seed_deneyi": "results/runs/bpr_tur_seed/20261101T212805_541253Z/deney_bilgileri.json",
+    "ornekleme_baslangic_rng_durumu": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 195579427976123352221985358980296093448,
+        "inc": 332724090758049132448979897138935081983
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    },
+    "bu_deneyde_epoch_secildi": false,
+    "bu_deneyde_test_olculdu": false,
+    "ayarlar": {
+      "vektor_boyutu": 32,
+      "maksimum_epoch": 60,
+      "kontrol_araligi": 60,
+      "ogrenme_orani": 0.01,
+      "duzenlilestirme": 0.01,
+      "baslangic_std": 0.05,
+      "seed": 42
+    },
+    "vektor_boyutu": 32,
+    "model_dosyasi": "models/runs/bpr_tur_boyut/20261103T194746_642873Z/boyut_32/epoch_60.npz",
+    "model_sha256": "e432aa900038ae37948d77bdfb00e183a5d752ab4bf76fdb55cd5cc0b7916aec",
+    "kayittan_yuklendi": false,
+    "dogrulama_sonuclari": {
+      "kullanici_sayisi": 5969,
+      "ortalama_bulunan_begeni": 1.5282291841179427,
+      "precision_10": 0.15282291841179427,
+      "recall_10": 0.13497965311975987,
+      "hit_rate_10": 0.6795108058301222
+    },
+    "geri_yukleme_kontrolu": true
+  }
+}
