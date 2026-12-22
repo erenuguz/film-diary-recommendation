@@ -1,0 +1,30 @@
+{
+  "tamamlandi": false,
+  "model_turu": "Tür katkılı BPR32",
+  "secim_kaynagi": "results/runs/bpr_duzenlilestirme/20261103T211012_098367Z/secim.json",
+  "secim_sha256": "dfa2c911f77aca261dd652da6a6b6f978b009206c4b78598d8eedcb0c633dcb7",
+  "model_dosyasi": "models/runs/bpr_tur_boyut/20261103T194746_642873Z/boyut_32/epoch_60.npz",
+  "model_sha256": "e432aa900038ae37948d77bdfb00e183a5d752ab4bf76fdb55cd5cc0b7916aec",
+  "veri_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "ayarlar": {
+    "vektor_boyutu": 32,
+    "sabit_donem": 60,
+    "bpr_reg": 0.01,
+    "tur_duzenlilestirme": 0.01,
+    "ogrenme_orani": 0.01,
+    "seed": 42
+  },
+  "oneri_sayisi": 10,
+  "begeni_esigi": 4,
+  "referans_yumusatma": 20,
+  "egitim_yapildi": false,
+  "test_ile_ayar_secildi": false,
+  "test_kumesi_onceki_modellerde_goruldu": true,
+  "aday_havuzu": "Eğitim filmleri; kullanıcı eğitim geçmişi çıkarılır.",
+  "eksik_aday_begenileri_recall_paydasinda": true,
+  "kullanici_ortalamasi": "Beğenisi olan kullanıcılar üzerinde makro ortalama",
+  "ayrim_turu": "Kullanıcı içi rastgele; önceki kayıtlı ayrım",
+  "python": "3.14.5",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0"
+}

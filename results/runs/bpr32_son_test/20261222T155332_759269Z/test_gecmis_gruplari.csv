@@ -1,0 +1,7 @@
+yontem,gecmis_grubu,kullanici_sayisi,recall_10,hit_rate_10
+Yumuşatılmış film ortalaması / m=20,Az: 1-29,1406,0.04449976292081555,0.14722617354196302
+Yumuşatılmış film ortalaması / m=20,Orta: 30-99,2401,0.034217687584012633,0.25072886297376096
+Yumuşatılmış film ortalaması / m=20,Çok: 100+,2198,0.03148052144443372,0.54049135577798
+Tür katkılı BPR32 / 60 dönem / reg=0.01 / seed=42,Az: 1-29,1406,0.13965657386710018,0.39260312944523473
+Tür katkılı BPR32 / 60 dönem / reg=0.01 / seed=42,Orta: 30-99,2401,0.1477798288605157,0.7051228654727197
+Tür katkılı BPR32 / 60 dönem / reg=0.01 / seed=42,Çok: 100+,2198,0.10675012298649418,0.9235668789808917
