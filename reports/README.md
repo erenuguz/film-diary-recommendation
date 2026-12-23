@@ -24,3 +24,5 @@
 ## İçerik tabanlı öneri — MovieLens 32M
 
 - [01 — Veri kontrolü](notebook_ozetleri/content_based/01_veri_kontrolu.md)
+- [03 — TMDB katalog toplama](notebook_ozetleri/content_based/03_tmdb_katalog_toplama.md)
+- [04 — Üç film için özet benzerliği](notebook_ozetleri/content_based/04_ozet_benzerligi.md)
