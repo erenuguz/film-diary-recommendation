@@ -1,6 +1,8 @@
 import json
 import re
 import time
+import threading
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
 import pandas as pd
@@ -111,15 +113,22 @@ def inspect_movie(row, payload, download_error=None):
     return result
 
 
-def collect_catalog(catalog, session, cache_dir, output_dir, progress_every=250):
-    if catalog["movieId"].duplicated().any():
-        raise ValueError("Tekrarlı MovieLens kimliği var.")
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    records = []
-    completed = False
-    try:
-        for count, (_, row) in enumerate(catalog.iterrows(), start=1):
+def _copy_session(source):
+    session = requests.Session()
+    session.headers.update(source.headers)
+    session.cookies.update(source.cookies)
+    session.auth = source.auth
+    session.verify = source.verify
+    session.cert = source.cert
+    session.proxies.update(source.proxies)
+    session.trust_env = source.trust_env
+    session.mount("https://", HTTPAdapter(max_retries=source.get_adapter("https://").max_retries))
+    return session
+
+
+def _download_rows(rows, session, cache_dir, workers):
+    if workers == 1:
+        for position, row in enumerate(rows):
             payload, error = None, None
             blocked = row.get("eslestirme_durumu") in ["IMDb farklı", "TMDB'de bulunamadı"]
             if pd.notna(row["tmdbId"]) and not blocked:
@@ -129,14 +138,86 @@ def collect_catalog(catalog, session, cache_dir, output_dir, progress_every=250)
                     raise
                 except (requests.RequestException, ValueError, OSError) as exception:
                     error = f"İndirme hatası: {type(exception).__name__}"
-            records.append(inspect_movie(row, payload, error))
-            if count % progress_every == 0:
-                print(f"İşlenen kayıt: {count}/{len(catalog)}", flush=True)
+            yield position, inspect_movie(row, payload, error)
+        return
+
+    jobs = {}
+    for position, row in enumerate(rows):
+        blocked = row.get("eslestirme_durumu") in ["IMDb farklı", "TMDB'de bulunamadı"]
+        if pd.isna(row["tmdbId"]) or blocked:
+            yield position, inspect_movie(row, None)
+        else:
+            jobs.setdefault(int(row["tmdbId"]), []).append(position)
+
+    local = threading.local()
+    sessions = []
+    lock = threading.Lock()
+
+    def download(job):
+        tmdb_id, positions = job
+        if not hasattr(local, "session"):
+            local.session = _copy_session(session)
+            with lock:
+                sessions.append(local.session)
+        payload, error = None, None
+        try:
+            payload = fetch_movie(tmdb_id, local.session, cache_dir, delay=0.2)
+        except PermissionError:
+            raise
+        except (requests.RequestException, ValueError, OSError) as exception:
+            error = f"İndirme hatası: {type(exception).__name__}"
+        return [(position, inspect_movie(rows[position], payload, error)) for position in positions]
+
+    executor = ThreadPoolExecutor(max_workers=workers)
+    pending = set()
+    iterator = iter(jobs.items())
+    try:
+        for _ in range(workers):
+            job = next(iterator, None)
+            if job is not None:
+                pending.add(executor.submit(download, job))
+        while pending:
+            done, pending = wait(pending, return_when=FIRST_COMPLETED)
+            for future in done:
+                yield from future.result()
+            for _ in done:
+                job = next(iterator, None)
+                if job is not None:
+                    pending.add(executor.submit(download, job))
+    finally:
+        for future in pending:
+            future.cancel()
+        executor.shutdown(wait=True, cancel_futures=True)
+        for worker_session in sessions:
+            worker_session.close()
+
+
+def collect_catalog(catalog, session, cache_dir, output_dir, progress_every=250, workers=4):
+    if not isinstance(workers, int) or not 1 <= workers <= 8:
+        raise ValueError("Paralel bağlantı sayısı 1–8 arasında olmalı.")
+    if not isinstance(progress_every, int) or progress_every < 1:
+        raise ValueError("İlerleme aralığı pozitif tam sayı olmalı.")
+    if catalog["movieId"].duplicated().any():
+        raise ValueError("Tekrarlı MovieLens kimliği var.")
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    records = {}
+    completed = False
+    next_progress = progress_every
+    print(f"Paralel bağlantı: {workers}", flush=True)
+    downloads = _download_rows(catalog.to_dict(orient="records"), session, cache_dir, workers)
+    try:
+        for position, record in downloads:
+            records[position] = record
+            if len(records) >= next_progress:
+                print(f"İşlenen kayıt: {len(records)}/{len(catalog)}", flush=True)
+                next_progress += progress_every
         completed = True
     except KeyboardInterrupt:
         print("Durduruldu. İndirilen JSON dosyaları korundu.")
     finally:
-        audit = pd.DataFrame(records)
+        downloads.close()
+        audit = pd.DataFrame([records[p] for p in sorted(records)])
         if not audit.empty:
             suitable = audit.loc[audit["durum"] == "Uygun"]
             duplicates = suitable["tmdbId"].duplicated(keep=False)
@@ -155,6 +236,7 @@ def collect_catalog(catalog, session, cache_dir, output_dir, progress_every=250)
         write_json(output_dir / "toplama_durumu.json", {
             "tamamlandi": completed, "katalog_kaydi": len(catalog),
             "islenen_kayit": len(records), "uygun_kayit": len(suitable),
+            "paralel_baglanti": workers,
             "dil": "en-US", "yil_kurali": "Aynı yıl; farklı veya eksik yıl incelemeye ayrılır.",
             "uygunluk": "IMDb ve yıl eşleşiyor, İngilizce özet dolu, TMDB kimliği tekil.",
         })

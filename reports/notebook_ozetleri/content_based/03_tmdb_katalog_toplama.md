@@ -9,6 +9,8 @@ MovieLens 32M çalışma kataloğunun tamamını tarayıp özet benzerliği dene
 ## Yapılanlar
 
 - TMDB detayları İngilizce alınır; mevcut JSON dosyaları yeniden kullanılır.
+- Varsayılan olarak dört paralel bağlantı kullanılır; her bağlantının kendi HTTP oturumu vardır.
+- Aynı TMDB kimliği tek kez indirilir. Tamamlanan kayıtlar kaynak katalog sırasıyla yazılır.
 - Geçici bağlantı ve sunucu hataları yeniden denenir. Token hatasında işlem durur.
 - Her indirilen içerik diske kaydedilir; kesilen işlem yeniden başlatılabilir.
 - Eksik kimlik, IMDb çelişkisi, yıl farkı, boş özet ve tekrarlı içerik ayrı tutulur.
