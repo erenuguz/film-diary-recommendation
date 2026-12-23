@@ -58,3 +58,37 @@ def similar_movies(catalog, vectors, query_vector, excluded_tmdb_ids, k=10):
     result = catalog.iloc[positions][["movieId", "tmdbId", "film_adi", "movielens_adi", "ozet"]].copy()
     result["benzerlik"] = scores[positions]
     return result.reset_index(drop=True)
+
+
+def load_catalog_vectors(catalog, directory):
+    directory = Path(directory)
+    metadata = json.loads((directory / "vektor_bilgileri.json").read_text(encoding="utf-8"))
+    settings = {key: metadata[key] for key in [
+        "model", "max_seq_length", "normalized", "chunk_size",
+    ]}
+    if settings["normalized"] is not True or settings["chunk_size"] < 1:
+        raise ValueError("Vektör kayıt ayarları geçersiz.")
+    ids = catalog["tmdbId"].to_numpy(dtype=np.int64)
+    if len(ids) == 0 or len(np.unique(ids)) != len(ids):
+        raise ValueError("Vektör kataloğu boş veya tekrarlı.")
+    texts = catalog["ozet"].fillna("").tolist()
+    serialized = json.dumps({"ayarlar": settings, "id": ids.tolist(), "ozet": texts}, ensure_ascii=False)
+    fingerprint = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+    if fingerprint != metadata["veri_sha256"] or len(ids) != metadata["film_sayisi"]:
+        raise ValueError("Katalog, kayıtlı özet vektörleriyle aynı değil.")
+    chunks = []
+    for start in range(0, len(ids), settings["chunk_size"]):
+        path = directory / f"{start:07d}.npz"
+        if not path.is_file():
+            raise FileNotFoundError(f"Vektör parçası eksik: {path}. Önce 04 notebook'u tamamla.")
+        with np.load(path, allow_pickle=False) as stored:
+            if not np.array_equal(stored["tmdbId"], ids[start:start + settings["chunk_size"]]):
+                raise ValueError("Vektör parçasındaki kimlik sırası farklı.")
+            vectors = stored["vektorler"].copy()
+        expected_count = len(ids[start:start + settings["chunk_size"]])
+        if vectors.ndim != 2 or len(vectors) != expected_count:
+            raise ValueError("Vektör parçasının boyutları geçersiz.")
+        if not np.isfinite(vectors).all() or not np.allclose(np.linalg.norm(vectors, axis=1), 1, atol=1e-5):
+            raise ValueError("Vektör parçası geçersiz veya normalize edilmemiş.")
+        chunks.append(vectors)
+    return np.concatenate(chunks), metadata

@@ -26,3 +26,4 @@
 - [01 — Veri kontrolü](notebook_ozetleri/content_based/01_veri_kontrolu.md)
 - [03 — TMDB katalog toplama](notebook_ozetleri/content_based/03_tmdb_katalog_toplama.md)
 - [04 — Üç film için özet benzerliği](notebook_ozetleri/content_based/04_ozet_benzerligi.md)
+- [05 — Özet ve tür benzerliği](notebook_ozetleri/content_based/05_ozet_tur_deneyi.md)
