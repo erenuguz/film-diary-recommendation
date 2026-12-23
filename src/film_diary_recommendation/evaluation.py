@@ -1,4 +1,3 @@
-"""Aynı aday havuzu üzerinde puan ve kullanıcı başına sıralama ölçümleri."""
 import numpy as np
 import pandas as pd
 
@@ -69,3 +68,4 @@ def ranking_metrics(context, score_function, k=10):
         "hit_rate_10" if k == 10 else f"hit_rate_{k}": float(per_user["isabet"].mean()),
     }
     return metrics, per_user
+

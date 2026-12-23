@@ -1,27 +1,26 @@
-# Notebook çalışma özetleri
+# Notebook özetleri
 
-Bu klasörde her notebook için ayrı, kısa bir Markdown çalışma özeti bulunur.
-Özetler **Amaç**, **Yapılanlar** ve **İlgili dosyalar** bölümlerinden oluşur.
-Sayısal sonuç tabloları ve ayrıntılı hücre açıklamaları bu özetlerin kapsamında değildir.
+## İşbirlikçi filtreleme — MovieLens 1M
 
-| Notebook | Çalışma özeti |
-|---|---|
-| [01_bireysel_oneri.ipynb](../01_bireysel_oneri.ipynb) | [Veri hazırlığı ve ilk bireysel puan modeli](notebook_ozetleri/01_bireysel_oneri.md) |
-| [02_siralama_ve_referans.ipynb](../02_siralama_ve_referans.ipynb) | [Öneri sıralaması ve yumuşatılmış referans](notebook_ozetleri/02_siralama_ve_referans.md) |
-| [03_boyut_deneyleri.ipynb](../03_boyut_deneyleri.ipynb) | [MF vektör boyutu karşılaştırması](notebook_ozetleri/03_boyut_deneyleri.md) |
-| [04_test_ve_oneri.ipynb](../04_test_ve_oneri.ipynb) | [Kayıtlı MF modelinin testi ve öneri üretimi](notebook_ozetleri/04_test_ve_oneri.md) |
-| [05_duzenlilestirme_deneyi.ipynb](../05_duzenlilestirme_deneyi.ipynb) | [MF düzenlileştirme karşılaştırması](notebook_ozetleri/05_duzenlilestirme_deneyi.md) |
-| [06_tur_bilgisi_deneyi.ipynb](../06_tur_bilgisi_deneyi.ipynb) | [Tür profili ve MF ile birleştirme](notebook_ozetleri/06_tur_bilgisi_deneyi.md) |
-| [07_rastgele_baslangic_deneyi.ipynb](../07_rastgele_baslangic_deneyi.ipynb) | [Tür karışımının rastgele başlangıç kontrolü](notebook_ozetleri/07_rastgele_baslangic_deneyi.md) |
-| [08_tur_hata_duzeltme_deneyi.ipynb](../08_tur_hata_duzeltme_deneyi.ipynb) | [MF hatalarından tür düzeltmesi öğrenme](notebook_ozetleri/08_tur_hata_duzeltme_deneyi.md) |
-| [09_artik_duzeltme_seed_deneyi.ipynb](../09_artik_duzeltme_seed_deneyi.ipynb) | [Tür düzeltmesinin seed ve bootstrap kontrolü](notebook_ozetleri/09_artik_duzeltme_seed_deneyi.md) |
-| [10_bpr_deneyi.ipynb](../10_bpr_deneyi.ipynb) | [BPR ile doğrudan sıralama öğrenimi](notebook_ozetleri/10_bpr_deneyi.md) |
-| [11_bpr_tur_deneyi.ipynb](../11_bpr_tur_deneyi.ipynb) | [Tür katkılı BPR ve eğitim süresi](notebook_ozetleri/11_bpr_tur_deneyi.md) |
-| [12_bpr_tur_seed_deneyi.ipynb](../12_bpr_tur_seed_deneyi.ipynb) | [Tür katkılı BPR için eşit süreli seed karşılaştırması](notebook_ozetleri/12_bpr_tur_seed_deneyi.md) |
-| [13_bpr_tur_boyut_deneyi.ipynb](../13_bpr_tur_boyut_deneyi.ipynb) | [Tür katkılı BPR vektör boyutu karşılaştırması](notebook_ozetleri/13_bpr_tur_boyut_deneyi.md) |
-| [14_bpr_tur_boyut_seed_deneyi.ipynb](../14_bpr_tur_boyut_seed_deneyi.ipynb) | [Vektör boyutu katkısının seed kontrolü](notebook_ozetleri/14_bpr_tur_boyut_seed_deneyi.md) |
-| [15_model_degerlendirme.ipynb](../15_model_degerlendirme.ipynb) | [Eğitim geçmişine göre kullanıcı grubu analizi](notebook_ozetleri/15_model_degerlendirme.md) |
-| [16_bpr_duzenlilestirme_deneyi.ipynb](../16_bpr_duzenlilestirme_deneyi.ipynb) | [Tür katkılı BPR'de düzenlileştirme karşılaştırması](notebook_ozetleri/16_bpr_duzenlilestirme_deneyi.md) |
+- [01 bireysel oneri](notebook_ozetleri/collaborative/01_bireysel_oneri.md)
+- [02 siralama ve referans](notebook_ozetleri/collaborative/02_siralama_ve_referans.md)
+- [03 boyut deneyleri](notebook_ozetleri/collaborative/03_boyut_deneyleri.md)
+- [04 test ve oneri](notebook_ozetleri/collaborative/04_test_ve_oneri.md)
+- [05 duzenlilestirme deneyi](notebook_ozetleri/collaborative/05_duzenlilestirme_deneyi.md)
+- [06 tur bilgisi deneyi](notebook_ozetleri/collaborative/06_tur_bilgisi_deneyi.md)
+- [07 rastgele baslangic deneyi](notebook_ozetleri/collaborative/07_rastgele_baslangic_deneyi.md)
+- [08 tur hata duzeltme deneyi](notebook_ozetleri/collaborative/08_tur_hata_duzeltme_deneyi.md)
+- [09 artik duzeltme seed deneyi](notebook_ozetleri/collaborative/09_artik_duzeltme_seed_deneyi.md)
+- [10 bpr deneyi](notebook_ozetleri/collaborative/10_bpr_deneyi.md)
+- [11 bpr tur deneyi](notebook_ozetleri/collaborative/11_bpr_tur_deneyi.md)
+- [12 bpr tur seed deneyi](notebook_ozetleri/collaborative/12_bpr_tur_seed_deneyi.md)
+- [13 bpr tur boyut deneyi](notebook_ozetleri/collaborative/13_bpr_tur_boyut_deneyi.md)
+- [14 bpr tur boyut seed deneyi](notebook_ozetleri/collaborative/14_bpr_tur_boyut_seed_deneyi.md)
+- [15 model degerlendirme](notebook_ozetleri/collaborative/15_model_degerlendirme.md)
+- [16 bpr duzenlilestirme deneyi](notebook_ozetleri/collaborative/16_bpr_duzenlilestirme_deneyi.md)
 
-Önceki `Genel_Rapor_1.pdf`, `Genel_Rapor_2.pdf` ve `Genel_Rapor_3.pdf` dosyaları bu düzenleme kapsamında güncel dosya ağacından kaldırılmıştır; Git geçmişinden erişilebilir.
-Dönemlere ait kapsamlı raporlar ve hücre açıklamalı raporlar ayrıca ele alınacaktır.
+- [17 bpr32 test degerlendirmesi](notebook_ozetleri/collaborative/17_bpr32_test_degerlendirmesi.md)
+
+## İçerik tabanlı öneri — MovieLens 32M
+
+- [01 — Veri kontrolü](notebook_ozetleri/content_based/01_veri_kontrolu.md)

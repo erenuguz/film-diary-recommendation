@@ -5,14 +5,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from film_diary_recommendation.baselines import fit_means, smooth_movie_means
+from film_diary_recommendation.collaborative.baselines import fit_means, smooth_movie_means
 from film_diary_recommendation.data import split_per_user
 from film_diary_recommendation.evaluation import make_ranking_context, ranking_metrics, top_items
-from film_diary_recommendation.model import (
+from film_diary_recommendation.collaborative.model import (
     encode, initialize_model, make_mappings, predict, train_one_epoch,
 )
-from film_diary_recommendation.storage import load_experiment, restore_split, save_experiment
-from film_diary_recommendation.training import fit_experiment
+from film_diary_recommendation.collaborative.storage import load_experiment, restore_split, save_experiment
+from film_diary_recommendation.collaborative.training import fit_experiment
 
 
 class ModelTests(unittest.TestCase):
@@ -98,3 +98,4 @@ class ModelTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -1,4 +1,3 @@
-"""MovieLens okuma, veri kontrolleri ve orijinal sırayı koruyan ayrım."""
 import hashlib
 from pathlib import Path
 
@@ -105,3 +104,4 @@ def unknown_movie_summary(train, evaluation):
     unknown = evaluation.loc[~evaluation["film_id"].isin(train["film_id"])]
     return {"bilinmeyen_film_kaydi": len(unknown),
             "bilinmeyen_farkli_film": unknown["film_id"].nunique()}
+

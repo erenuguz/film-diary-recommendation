@@ -1,4 +1,3 @@
-"""Yerelde çalışan, MovieLens kullanıcıları için öneri mikroservisi."""
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -7,8 +6,8 @@ from fastapi import FastAPI, HTTPException, Query
 
 from .config import DATA_DIR, MODELS_DIR
 from .data import file_sha256, load_movielens, validate_data
-from .recommend import recommend
-from .storage import load_experiment, restore_split
+from .collaborative.recommend import recommend
+from .collaborative.storage import load_experiment, restore_split
 
 
 def load_service_state():
@@ -58,3 +57,4 @@ def create_app(loader=load_service_state):
 
 
 app = create_app()
+

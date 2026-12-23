@@ -1,4 +1,3 @@
-"""Dört notebook'u geçici yapay veride gerçek eğitim/yükleme akışıyla yürütür."""
 from contextlib import redirect_stdout
 import io
 import json
@@ -16,6 +15,7 @@ class NotebookTests(unittest.TestCase):
     def test_ordered_notebooks_run_with_fresh_namespaces(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
+            (root / "src" / "film_diary_recommendation").mkdir(parents=True)
             (root / "pyproject.toml").write_text("# Test workspace", encoding="utf-8")
             shutil.copytree(ROOT / "results" / "historical", root / "results" / "historical")
             data = root / "data" / "ml-1m"
@@ -34,7 +34,7 @@ class NotebookTests(unittest.TestCase):
                 os.chdir(root)
                 for filename in ["01_bireysel_oneri.ipynb", "02_siralama_ve_referans.ipynb",
                                  "03_boyut_deneyleri.ipynb", "04_test_ve_oneri.ipynb"]:
-                    notebook = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+                    notebook = json.loads((ROOT / "notebooks" / "collaborative" / filename).read_text(encoding="utf-8"))
                     namespace = {"display": lambda *args, **kwargs: None}
                     for number, cell in enumerate(notebook["cells"]):
                         if cell["cell_type"] != "code":
@@ -69,3 +69,4 @@ class NotebookTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

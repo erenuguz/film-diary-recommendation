@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from film_diary_recommendation.model import encode, initialize_model, make_mappings
+from film_diary_recommendation.collaborative.model import encode, initialize_model, make_mappings
 
 
 @unittest.skipUnless(importlib.util.find_spec("fastapi") and importlib.util.find_spec("httpx"),
@@ -35,3 +35,4 @@ class ServiceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
