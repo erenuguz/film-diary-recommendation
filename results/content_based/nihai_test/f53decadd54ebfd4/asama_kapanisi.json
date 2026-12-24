@@ -1,0 +1,11 @@
+{
+  "durum": "Çevrimdışı deney aşaması tamamlandı",
+  "ana_model": "normal_davranis_puan",
+  "ayarlar_sha256": "e677103e22bdf909e063cac8b07d4ab6e6e3679ad1083f60a6c8b956e23355f7",
+  "sonuclar_sha256": "ee7ecb64b7cc5a890b996bbe5aa6672dc4176297dd226fa4b8613b47e952f7bf",
+  "guven_araliklari_sha256": "359630f70370a1e91cf7a379f3b9c5ba7ea87689c9693a9fdc1b7f21ba1ec57a",
+  "rapor_sha256": "efab06b5b8d287b98549138c3ddd63210291a5602ce72149799d21f5d4fdbc68",
+  "test_sonucuna_gore_ayar_degistirildi": false,
+  "cold_start_cozuldu": false,
+  "uygulama_entegrasyonu_tamamlandi": false
+}

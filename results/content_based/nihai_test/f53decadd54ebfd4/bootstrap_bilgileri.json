@@ -1,0 +1,10 @@
+{
+  "yontem": "Kullanıcı bazlı eşleştirilmiş percentile bootstrap",
+  "tekrar": 5000,
+  "seed": 42,
+  "guven_duzeyi": 0.95,
+  "birincil_metrik": "Recall@10",
+  "ikincil_metrik": "NDCG@10",
+  "coklu_karsilastirma_duzeltmesi": false,
+  "kaynak_sha256": "ee7ecb64b7cc5a890b996bbe5aa6672dc4176297dd226fa4b8613b47e952f7bf"
+}

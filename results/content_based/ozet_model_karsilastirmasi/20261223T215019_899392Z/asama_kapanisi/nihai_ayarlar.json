@@ -1,0 +1,34 @@
+{
+  "surum": 1,
+  "tarih_siniri": "2015-01-01T00:00:00+00:00",
+  "begeni_esigi": 4.0,
+  "profil_boyutu": 3,
+  "item_item": {
+    "komsu_sayisi": 200,
+    "destek_esigi": 20,
+    "kaynak_birlestirme": "Maksimum benzerlik",
+    "puan_agirligi": 0.75,
+    "benzerlik_agirligi": 0.25,
+    "puan_yumusatma": 20,
+    "normalizasyon": "Kullanıcı adaylarında min-max"
+  },
+  "icerik_yontemi": "icerik_rrf",
+  "icerik_secim_olcutu": [
+    "cold_recall_10",
+    "cold_ndcg_10",
+    "cold_recall_500"
+  ],
+  "kesif_kontenjani": 0,
+  "maksimum_aday": 500,
+  "oneri_sayisi": 10,
+  "nihai_test_kullanici_sayisi": 2000,
+  "nihai_seed": 314159,
+  "cold_film_kaydi_sha256": "3965254d76424f7588df0c57a68d37c8972efacd2cb2b1660220cc3721c9e6b8",
+  "katalog_sha256": "acba5e17977b02bfbe0d1c1b34b7be6fff63d6bd3c982046f2798197c8ad7bf8",
+  "icerik_kayitlari_sha256": {
+    "anahtar": "b26ca43b76c49df48d5c27d845434905496cf710479b33c3722d730a7824d764",
+    "yonetmen": "e6df82e40c375ece2eccd044fd5f80c19c53da2baddb68060f514167e5383510",
+    "oyuncu": "f2c01d8ffd89502dbaea43482d6c0f794f6870efd649a24ec4aeb5105f8e37c6",
+    "mpnet": "5e9667ec05e2544504a1d71e4de96e5c4bb2d876d944fff24156e41d225b91cf"
+  }
+}
